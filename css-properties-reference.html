@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 CSS Properties Reference Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .category {
+            margin: 50px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .category h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #764ba2;
+            padding-bottom: 10px;
+        }
+
+        .property {
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .property-name {
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .property-description {
+            color: #555;
+            margin: 15px 0;
+            font-size: 1.05em;
+        }
+
+        .property-syntax {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .property-example {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 2px dashed #ddd;
+        }
+
+        .example-label {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .demo-box {
+            padding: 15px;
+            margin: 10px 0;
+            background: #e3f2fd;
+            border-radius: 5px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+            columns: 2;
+            column-gap: 30px;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 100 CSS Properties Reference Guide</h1>
+        <p class="subtitle">Complete guide with explanations and examples</p>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#layout">Layout Properties</a></li>
+                <li><a href="#typography">Typography Properties</a></li>
+                <li><a href="#colors">Color & Background Properties</a></li>
+                <li><a href="#borders">Border Properties</a></li>
+                <li><a href="#spacing">Spacing Properties</a></li>
+                <li><a href="#positioning">Positioning Properties</a></li>
+                <li><a href="#display">Display & Flexbox</a></li>
+                <li><a href="#effects">Visual Effects</a></li>
+                <li><a href="#transforms">Transform & Animation</a></li>
+                <li><a href="#misc">Miscellaneous</a></li>
+            </ul>
+        </div>
+
+        <!-- LAYOUT PROPERTIES -->
+        <div class="category" id="layout">
+            <h2>1. Layout Properties</h2>
+
+            <div class="property">
+                <div class="property-name">width</div>
+                <div class="property-description">Sets the width of an element. Can be in pixels (px), percentage (%), em, rem, or other units.</div>
+                <div class="property-syntax">width: 300px; | width: 50%; | width: 20em;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="width: 300px; background: #667eea; color: white; padding: 15px; border-radius: 5px;">Width: 300px</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">height</div>
+                <div class="property-description">Sets the height of an element. Can be in pixels, percentage, or other units.</div>
+                <div class="property-syntax">height: 200px; | height: 100vh; | height: auto;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="height: 100px; background: #764ba2; color: white; padding: 15px; border-radius: 5px;">Height: 100px</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">max-width</div>
+                <div class="property-description">Sets the maximum width an element can have. Useful for responsive design.</div>
+                <div class="property-syntax">max-width: 1200px; | max-width: 100%;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="max-width: 400px; background: #2196f3; color: white; padding: 15px; border-radius: 5px;">Max-width: 400px (won't exceed this)</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">min-width</div>
+                <div class="property-description">Sets the minimum width an element must have.</div>
+                <div class="property-syntax">min-width: 200px; | min-width: 50%;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="min-width: 300px; background: #4caf50; color: white; padding: 15px; border-radius: 5px;">Min-width: 300px</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">max-height</div>
+                <div class="property-description">Sets the maximum height an element can have.</div>
+                <div class="property-syntax">max-height: 500px; | max-height: 100vh;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">min-height</div>
+                <div class="property-description">Sets the minimum height an element must have.</div>
+                <div class="property-syntax">min-height: 200px; | min-height: 50vh;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">box-sizing</div>
+                <div class="property-description">Controls how width and height are calculated. border-box includes padding and border in the total width/height.</div>
+                <div class="property-syntax">box-sizing: border-box; | box-sizing: content-box;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="box-sizing: border-box; width: 200px; padding: 20px; border: 5px solid #667eea; background: #e3f2fd; border-radius: 5px;">box-sizing: border-box (padding & border included)</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">overflow</div>
+                <div class="property-description">Controls what happens when content overflows its container.</div>
+                <div class="property-syntax">overflow: visible; | overflow: hidden; | overflow: scroll; | overflow: auto;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (overflow: hidden):</div>
+                    <div style="overflow: hidden; width: 200px; height: 60px; background: #f0f0f0; padding: 10px; border-radius: 5px;">This text is too long and will be hidden because overflow is set to hidden. You can't see the rest.</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">overflow-x</div>
+                <div class="property-description">Controls horizontal overflow (left/right).</div>
+                <div class="property-syntax">overflow-x: scroll; | overflow-x: hidden;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">overflow-y</div>
+                <div class="property-description">Controls vertical overflow (top/bottom).</div>
+                <div class="property-syntax">overflow-y: scroll; | overflow-y: auto;</div>
+            </div>
+        </div>
+
+        <!-- TYPOGRAPHY PROPERTIES -->
+        <div class="category" id="typography">
+            <h2>2. Typography Properties</h2>
+
+            <div class="property">
+                <div class="property-name">font-family</div>
+                <div class="property-description">Sets the font family (typeface) for text. Can specify multiple fonts as fallbacks.</div>
+                <div class="property-syntax">font-family: Arial, sans-serif; | font-family: 'Times New Roman', serif;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="font-family: 'Courier New', monospace; padding: 15px; background: #f0f0f0; border-radius: 5px;">Font: Courier New (monospace)</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">font-size</div>
+                <div class="property-description">Sets the size of the font. Can be in px, em, rem, %, or keywords like small, medium, large.</div>
+                <div class="property-syntax">font-size: 16px; | font-size: 1.2em; | font-size: 2rem;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="font-size: 24px; padding: 15px; background: #e3f2fd; border-radius: 5px;">Font size: 24px</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">font-weight</div>
+                <div class="property-description">Sets the thickness of the font. Can be normal, bold, or numeric values (100-900).</div>
+                <div class="property-syntax">font-weight: normal; | font-weight: bold; | font-weight: 700;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="font-weight: bold; padding: 15px; background: #f0f0f0; border-radius: 5px;">Font weight: bold</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">font-style</div>
+                <div class="property-description">Sets the font style - normal, italic, or oblique.</div>
+                <div class="property-syntax">font-style: normal; | font-style: italic; | font-style: oblique;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="font-style: italic; padding: 15px; background: #f0f0f0; border-radius: 5px;">Font style: italic</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">line-height</div>
+                <div class="property-description">Sets the height of a line of text. Good for readability.</div>
+                <div class="property-syntax">line-height: 1.5; | line-height: 24px; | line-height: 150%;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (line-height: 2):</div>
+                    <div style="line-height: 2; padding: 15px; background: #e3f2fd; border-radius: 5px;">This text has increased line height for better readability. Each line has more space between them.</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">text-align</div>
+                <div class="property-description">Aligns text horizontally - left, right, center, or justify.</div>
+                <div class="property-syntax">text-align: left; | text-align: center; | text-align: right; | text-align: justify;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (text-align: center):</div>
+                    <div style="text-align: center; padding: 15px; background: #f0f0f0; border-radius: 5px;">Centered text</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">text-decoration</div>
+                <div class="property-description">Adds decoration to text - underline, overline, line-through, or none.</div>
+                <div class="property-syntax">text-decoration: none; | text-decoration: underline; | text-decoration: line-through;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                        <span style="text-decoration: underline;">Underlined</span> | 
+                        <span style="text-decoration: line-through;">Strikethrough</span> | 
+                        <span style="text-decoration: overline;">Overline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">text-transform</div>
+                <div class="property-description">Transforms text - uppercase, lowercase, capitalize, or none.</div>
+                <div class="property-syntax">text-transform: uppercase; | text-transform: lowercase; | text-transform: capitalize;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="padding: 15px; background: #e3f2fd; border-radius: 5px;">
+                        <span style="text-transform: uppercase;">uppercase text</span> | 
+                        <span style="text-transform: lowercase;">LOWERCASE TEXT</span> | 
+                        <span style="text-transform: capitalize;">capitalize each word</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">letter-spacing</div>
+                <div class="property-description">Sets the spacing between characters.</div>
+                <div class="property-syntax">letter-spacing: 2px; | letter-spacing: 0.1em; | letter-spacing: normal;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (letter-spacing: 3px):</div>
+                    <div style="letter-spacing: 3px; padding: 15px; background: #f0f0f0; border-radius: 5px;">Wide Letter Spacing</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">word-spacing</div>
+                <div class="property-description">Sets the spacing between words.</div>
+                <div class="property-syntax">word-spacing: 5px; | word-spacing: 0.2em;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (word-spacing: 10px):</div>
+                    <div style="word-spacing: 10px; padding: 15px; background: #e3f2fd; border-radius: 5px;">Words with extra spacing</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">text-indent</div>
+                <div class="property-description">Indents the first line of text.</div>
+                <div class="property-syntax">text-indent: 30px; | text-indent: 2em;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (text-indent: 30px):</div>
+                    <div style="text-indent: 30px; padding: 15px; background: #f0f0f0; border-radius: 5px;">This paragraph has an indented first line. The rest of the text continues normally.</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">white-space</div>
+                <div class="property-description">Controls how whitespace is handled - normal, nowrap, pre, pre-wrap.</div>
+                <div class="property-syntax">white-space: normal; | white-space: nowrap; | white-space: pre;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">word-wrap</div>
+                <div class="property-description">Allows long words to break and wrap to the next line.</div>
+                <div class="property-syntax">word-wrap: break-word; | word-wrap: normal;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">text-shadow</div>
+                <div class="property-description">Adds shadow effect to text. Syntax: horizontal vertical blur color.</div>
+                <div class="property-syntax">text-shadow: 2px 2px 4px rgba(0,0,0,0.5);</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5); padding: 15px; background: #f0f0f0; border-radius: 5px; font-size: 24px; font-weight: bold;">Text with Shadow</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLOR & BACKGROUND PROPERTIES -->
+        <div class="category" id="colors">
+            <h2>3. Color & Background Properties</h2>
+
+            <div class="property">
+                <div class="property-name">color</div>
+                <div class="property-description">Sets the text color. Can use color names, hex codes, rgb, rgba, or hsl.</div>
+                <div class="property-syntax">color: red; | color: #ff0000; | color: rgb(255,0,0); | color: rgba(255,0,0,0.5);</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="color: #667eea; padding: 15px; background: #f0f0f0; border-radius: 5px; font-size: 18px; font-weight: bold;">Colored Text</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-color</div>
+                <div class="property-description">Sets the background color of an element.</div>
+                <div class="property-syntax">background-color: #667eea; | background-color: rgba(102,126,234,0.5);</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="background-color: #667eea; color: white; padding: 15px; border-radius: 5px;">Background Color</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-image</div>
+                <div class="property-description">Sets a background image. Use url() to specify the image path.</div>
+                <div class="property-syntax">background-image: url('image.jpg'); | background-image: linear-gradient(...);</div>
+                <div class="property-example">
+                    <div class="example-label">Example (gradient):</div>
+                    <div style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 5px; text-align: center;">Gradient Background</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-repeat</div>
+                <div class="property-description">Controls how background images repeat - no-repeat, repeat, repeat-x, repeat-y.</div>
+                <div class="property-syntax">background-repeat: no-repeat; | background-repeat: repeat-x;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-position</div>
+                <div class="property-description">Sets the starting position of a background image.</div>
+                <div class="property-syntax">background-position: center; | background-position: top right; | background-position: 50% 50%;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-size</div>
+                <div class="property-description">Sets the size of the background image - cover, contain, or specific dimensions.</div>
+                <div class="property-syntax">background-size: cover; | background-size: contain; | background-size: 100% 100%;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">background-attachment</div>
+                <div class="property-description">Sets whether background image scrolls with content or is fixed - scroll, fixed, local.</div>
+                <div class="property-syntax">background-attachment: fixed; | background-attachment: scroll;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">opacity</div>
+                <div class="property-description">Sets the transparency of an element. Value from 0 (transparent) to 1 (opaque).</div>
+                <div class="property-syntax">opacity: 0.5; | opacity: 1; | opacity: 0;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (opacity: 0.7):</div>
+                    <div style="opacity: 0.7; background: #667eea; color: white; padding: 15px; border-radius: 5px;">Semi-transparent element</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BORDER PROPERTIES -->
+        <div class="category" id="borders">
+            <h2>4. Border Properties</h2>
+
+            <div class="property">
+                <div class="property-name">border</div>
+                <div class="property-description">Shorthand for border-width, border-style, and border-color.</div>
+                <div class="property-syntax">border: 2px solid #667eea; | border: 1px dashed red;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="border: 3px solid #667eea; padding: 15px; border-radius: 5px; background: #f0f0f0;">Border: 3px solid</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-width</div>
+                <div class="property-description">Sets the width of borders. Can set all sides or individually.</div>
+                <div class="property-syntax">border-width: 2px; | border-width: 1px 2px 3px 4px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-style</div>
+                <div class="property-description">Sets the style of borders - solid, dashed, dotted, double, etc.</div>
+                <div class="property-syntax">border-style: solid; | border-style: dashed; | border-style: dotted;</div>
+                <div class="property-example">
+                    <div class="example-label">Examples:</div>
+                    <div style="border: 3px solid #667eea; padding: 10px; margin: 5px 0; border-radius: 5px; background: #f0f0f0;">Solid</div>
+                    <div style="border: 3px dashed #667eea; padding: 10px; margin: 5px 0; border-radius: 5px; background: #f0f0f0;">Dashed</div>
+                    <div style="border: 3px dotted #667eea; padding: 10px; margin: 5px 0; border-radius: 5px; background: #f0f0f0;">Dotted</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-color</div>
+                <div class="property-description">Sets the color of borders.</div>
+                <div class="property-syntax">border-color: #667eea; | border-color: red blue green yellow;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-radius</div>
+                <div class="property-description">Rounds the corners of an element. Creates rounded corners or circles.</div>
+                <div class="property-syntax">border-radius: 10px; | border-radius: 50%; | border-radius: 10px 20px 30px 40px;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="border-radius: 20px; background: #667eea; color: white; padding: 20px; text-align: center;">Rounded Corners (20px)</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-top</div>
+                <div class="property-description">Sets the top border (shorthand).</div>
+                <div class="property-syntax">border-top: 2px solid #667eea;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-right</div>
+                <div class="property-description">Sets the right border (shorthand).</div>
+                <div class="property-syntax">border-right: 2px solid #667eea;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-bottom</div>
+                <div class="property-description">Sets the bottom border (shorthand).</div>
+                <div class="property-syntax">border-bottom: 2px solid #667eea;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">border-left</div>
+                <div class="property-description">Sets the left border (shorthand).</div>
+                <div class="property-syntax">border-left: 2px solid #667eea;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">outline</div>
+                <div class="property-description">Draws a line around an element (outside the border). Doesn't affect layout.</div>
+                <div class="property-syntax">outline: 2px solid red; | outline: none;</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="outline: 3px solid #ff0000; padding: 15px; background: #f0f0f0; border-radius: 5px;">Element with outline</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPACING PROPERTIES -->
+        <div class="category" id="spacing">
+            <h2>5. Spacing Properties</h2>
+
+            <div class="property">
+                <div class="property-name">margin</div>
+                <div class="property-description">Sets the space outside an element. Shorthand for margin-top, right, bottom, left.</div>
+                <div class="property-syntax">margin: 20px; | margin: 10px 20px; | margin: 10px 20px 30px 40px;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (margin: 20px):</div>
+                    <div style="margin: 20px; background: #667eea; color: white; padding: 15px; border-radius: 5px;">Element with margin</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">margin-top</div>
+                <div class="property-description">Sets the top margin of an element.</div>
+                <div class="property-syntax">margin-top: 20px; | margin-top: 2em;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">margin-right</div>
+                <div class="property-description">Sets the right margin of an element.</div>
+                <div class="property-syntax">margin-right: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">margin-bottom</div>
+                <div class="property-description">Sets the bottom margin of an element.</div>
+                <div class="property-syntax">margin-bottom: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">margin-left</div>
+                <div class="property-description">Sets the left margin of an element.</div>
+                <div class="property-syntax">margin-left: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">padding</div>
+                <div class="property-description">Sets the space inside an element. Shorthand for padding-top, right, bottom, left.</div>
+                <div class="property-syntax">padding: 20px; | padding: 10px 20px; | padding: 10px 20px 30px 40px;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (padding: 30px):</div>
+                    <div style="padding: 30px; background: #764ba2; color: white; border-radius: 5px;">Element with padding</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">padding-top</div>
+                <div class="property-description">Sets the top padding of an element.</div>
+                <div class="property-syntax">padding-top: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">padding-right</div>
+                <div class="property-description">Sets the right padding of an element.</div>
+                <div class="property-syntax">padding-right: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">padding-bottom</div>
+                <div class="property-description">Sets the bottom padding of an element.</div>
+                <div class="property-syntax">padding-bottom: 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">padding-left</div>
+                <div class="property-description">Sets the left padding of an element.</div>
+                <div class="property-syntax">padding-left: 20px;</div>
+            </div>
+        </div>
+
+        <!-- POSITIONING PROPERTIES -->
+        <div class="category" id="positioning">
+            <h2>6. Positioning Properties</h2>
+
+            <div class="property">
+                <div class="property-name">position</div>
+                <div class="property-description">Sets how an element is positioned - static, relative, absolute, fixed, sticky.</div>
+                <div class="property-syntax">position: relative; | position: absolute; | position: fixed; | position: sticky;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (position: relative with top: 20px):</div>
+                    <div style="position: relative; top: 20px; background: #667eea; color: white; padding: 15px; border-radius: 5px; display: inline-block;">Positioned element</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">top</div>
+                <div class="property-description">Sets the distance from the top edge (used with position).</div>
+                <div class="property-syntax">top: 20px; | top: 50%;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">right</div>
+                <div class="property-description">Sets the distance from the right edge (used with position).</div>
+                <div class="property-syntax">right: 20px; | right: 0;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">bottom</div>
+                <div class="property-description">Sets the distance from the bottom edge (used with position).</div>
+                <div class="property-syntax">bottom: 20px; | bottom: 0;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">left</div>
+                <div class="property-description">Sets the distance from the left edge (used with position).</div>
+                <div class="property-syntax">left: 20px; | left: 50%;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">z-index</div>
+                <div class="property-description">Controls the stacking order of positioned elements. Higher values appear on top.</div>
+                <div class="property-syntax">z-index: 10; | z-index: -1; | z-index: auto;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">float</div>
+                <div class="property-description">Moves an element to the left or right, allowing text to wrap around it.</div>
+                <div class="property-syntax">float: left; | float: right; | float: none;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (float: left):</div>
+                    <div style="float: left; width: 100px; height: 100px; background: #667eea; color: white; padding: 15px; border-radius: 5px; margin-right: 15px; text-align: center;">Float Left</div>
+                    <p style="background: #f0f0f0; padding: 15px; border-radius: 5px;">This text wraps around the floated element. The floated box is positioned to the left, and text flows around it.</p>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">clear</div>
+                <div class="property-description">Specifies which sides of an element cannot have floating elements - left, right, both, none.</div>
+                <div class="property-syntax">clear: both; | clear: left; | clear: right;</div>
+            </div>
+        </div>
+
+        <!-- DISPLAY & FLEXBOX -->
+        <div class="category" id="display">
+            <h2>7. Display & Flexbox Properties</h2>
+
+            <div class="property">
+                <div class="property-name">display</div>
+                <div class="property-description">Sets how an element is displayed - block, inline, inline-block, flex, grid, none.</div>
+                <div class="property-syntax">display: block; | display: inline; | display: flex; | display: grid; | display: none;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (display: inline-block):</div>
+                    <div style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; margin: 5px; border-radius: 5px;">Inline-block 1</div>
+                    <div style="display: inline-block; background: #764ba2; color: white; padding: 10px 20px; margin: 5px; border-radius: 5px;">Inline-block 2</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">flex-direction</div>
+                <div class="property-description">Sets the direction of flex items - row, column, row-reverse, column-reverse.</div>
+                <div class="property-syntax">flex-direction: row; | flex-direction: column;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">flex-wrap</div>
+                <div class="property-description">Controls whether flex items wrap to new lines - nowrap, wrap, wrap-reverse.</div>
+                <div class="property-syntax">flex-wrap: wrap; | flex-wrap: nowrap;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">justify-content</div>
+                <div class="property-description">Aligns flex items along the main axis - flex-start, center, flex-end, space-between, space-around.</div>
+                <div class="property-syntax">justify-content: center; | justify-content: space-between;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (justify-content: space-between):</div>
+                    <div style="display: flex; justify-content: space-between; background: #f0f0f0; padding: 15px; border-radius: 5px;">
+                        <div style="background: #667eea; color: white; padding: 10px; border-radius: 3px;">Item 1</div>
+                        <div style="background: #764ba2; color: white; padding: 10px; border-radius: 3px;">Item 2</div>
+                        <div style="background: #2196f3; color: white; padding: 10px; border-radius: 3px;">Item 3</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">align-items</div>
+                <div class="property-description">Aligns flex items along the cross axis - flex-start, center, flex-end, stretch, baseline.</div>
+                <div class="property-syntax">align-items: center; | align-items: flex-start;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">align-content</div>
+                <div class="property-description">Aligns flex lines when there's extra space - flex-start, center, space-between, stretch.</div>
+                <div class="property-syntax">align-content: center; | align-content: space-between;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">flex</div>
+                <div class="property-description">Shorthand for flex-grow, flex-shrink, and flex-basis. Controls how flex items grow/shrink.</div>
+                <div class="property-syntax">flex: 1; | flex: 0 1 auto; | flex: 2 1 200px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">grid-template-columns</div>
+                <div class="property-description">Defines the columns in a CSS Grid layout.</div>
+                <div class="property-syntax">grid-template-columns: repeat(3, 1fr); | grid-template-columns: 200px 1fr 200px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">grid-template-rows</div>
+                <div class="property-description">Defines the rows in a CSS Grid layout.</div>
+                <div class="property-syntax">grid-template-rows: 100px 200px; | grid-template-rows: auto;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">grid-gap</div>
+                <div class="property-description">Sets the gap between grid items (shorthand for row-gap and column-gap).</div>
+                <div class="property-syntax">grid-gap: 20px; | grid-gap: 10px 20px;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">visibility</div>
+                <div class="property-description">Shows or hides an element - visible, hidden, collapse. Hidden elements still take up space.</div>
+                <div class="property-syntax">visibility: hidden; | visibility: visible;</div>
+            </div>
+        </div>
+
+        <!-- VISUAL EFFECTS -->
+        <div class="category" id="effects">
+            <h2>8. Visual Effects Properties</h2>
+
+            <div class="property">
+                <div class="property-name">box-shadow</div>
+                <div class="property-description">Adds shadow effect to an element. Syntax: horizontal vertical blur spread color.</div>
+                <div class="property-syntax">box-shadow: 2px 2px 10px rgba(0,0,0,0.3); | box-shadow: 0 4px 6px rgba(0,0,0,0.1);</div>
+                <div class="property-example">
+                    <div class="example-label">Example:</div>
+                    <div style="box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #667eea; color: white; padding: 20px; border-radius: 5px; text-align: center;">Box with Shadow</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">filter</div>
+                <div class="property-description">Applies visual effects like blur, brightness, contrast, grayscale, etc.</div>
+                <div class="property-syntax">filter: blur(5px); | filter: brightness(1.5); | filter: grayscale(100%);</div>
+                <div class="property-example">
+                    <div class="example-label">Example (filter: brightness(1.5)):</div>
+                    <div style="filter: brightness(1.5); background: #667eea; color: white; padding: 20px; border-radius: 5px; text-align: center;">Brightened Element</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">backdrop-filter</div>
+                <div class="property-description">Applies filter effects to the area behind an element (like blur).</div>
+                <div class="property-syntax">backdrop-filter: blur(10px);</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">cursor</div>
+                <div class="property-description">Sets the mouse cursor when hovering over an element - pointer, default, wait, help, etc.</div>
+                <div class="property-syntax">cursor: pointer; | cursor: wait; | cursor: not-allowed;</div>
+                <div class="property-example">
+                    <div class="example-label">Example (hover to see pointer cursor):</div>
+                    <div style="cursor: pointer; background: #667eea; color: white; padding: 15px; border-radius: 5px; display: inline-block;">Hover me (pointer cursor)</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">list-style</div>
+                <div class="property-description">Shorthand for list-style-type, list-style-position, and list-style-image.</div>
+                <div class="property-syntax">list-style: none; | list-style: disc inside;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">list-style-type</div>
+                <div class="property-description">Sets the marker style for list items - disc, circle, square, decimal, none, etc.</div>
+                <div class="property-syntax">list-style-type: disc; | list-style-type: decimal; | list-style-type: none;</div>
+            </div>
+        </div>
+
+        <!-- TRANSFORM & ANIMATION -->
+        <div class="category" id="transforms">
+            <h2>9. Transform & Animation Properties</h2>
+
+            <div class="property">
+                <div class="property-name">transform</div>
+                <div class="property-description">Applies 2D or 3D transformations - rotate, scale, translate, skew.</div>
+                <div class="property-syntax">transform: rotate(45deg); | transform: scale(1.5); | transform: translateX(50px);</div>
+                <div class="property-example">
+                    <div class="example-label">Example (transform: rotate(15deg)):</div>
+                    <div style="transform: rotate(15deg); background: #667eea; color: white; padding: 20px; border-radius: 5px; display: inline-block;">Rotated Element</div>
+                </div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">transition</div>
+                <div class="property-description">Creates smooth transitions between property changes. Shorthand for transition properties.</div>
+                <div class="property-syntax">transition: all 0.3s ease; | transition: background-color 0.5s;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">transition-property</div>
+                <div class="property-description">Specifies which CSS properties should transition.</div>
+                <div class="property-syntax">transition-property: background-color; | transition-property: all;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">transition-duration</div>
+                <div class="property-description">Sets how long a transition takes to complete.</div>
+                <div class="property-syntax">transition-duration: 0.3s; | transition-duration: 500ms;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">transition-timing-function</div>
+                <div class="property-description">Sets the speed curve of the transition - ease, linear, ease-in, ease-out, ease-in-out.</div>
+                <div class="property-syntax">transition-timing-function: ease; | transition-timing-function: cubic-bezier(0.4,0,0.2,1);</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">animation</div>
+                <div class="property-description">Shorthand for animation properties. Creates animations using keyframes.</div>
+                <div class="property-syntax">animation: slide 2s infinite; | animation: fadeIn 1s ease-in-out;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">animation-name</div>
+                <div class="property-description">Specifies the name of the @keyframes animation.</div>
+                <div class="property-syntax">animation-name: slide; | animation-name: fadeIn;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">animation-duration</div>
+                <div class="property-description">Sets how long an animation takes to complete one cycle.</div>
+                <div class="property-syntax">animation-duration: 2s; | animation-duration: 500ms;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">animation-iteration-count</div>
+                <div class="property-description">Sets how many times an animation should play - number or infinite.</div>
+                <div class="property-syntax">animation-iteration-count: 3; | animation-iteration-count: infinite;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">animation-direction</div>
+                <div class="property-description">Sets whether animation plays forward, backward, or alternates - normal, reverse, alternate.</div>
+                <div class="property-syntax">animation-direction: normal; | animation-direction: alternate;</div>
+            </div>
+        </div>
+
+        <!-- MISCELLANEOUS -->
+        <div class="category" id="misc">
+            <h2>10. Miscellaneous Properties</h2>
+
+            <div class="property">
+                <div class="property-name">vertical-align</div>
+                <div class="property-description">Sets vertical alignment of inline or table-cell elements - top, middle, bottom, baseline.</div>
+                <div class="property-syntax">vertical-align: middle; | vertical-align: top; | vertical-align: baseline;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">object-fit</div>
+                <div class="property-description">Specifies how an image or video should be resized to fit its container - fill, contain, cover, none, scale-down.</div>
+                <div class="property-syntax">object-fit: cover; | object-fit: contain;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">resize</div>
+                <div class="property-description">Allows users to resize an element - none, both, horizontal, vertical.</div>
+                <div class="property-syntax">resize: both; | resize: horizontal;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">user-select</div>
+                <div class="property-description">Controls whether text can be selected - none, auto, text, all.</div>
+                <div class="property-syntax">user-select: none; | user-select: text;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">pointer-events</div>
+                <div class="property-description">Controls how an element responds to pointer events - auto, none, all.</div>
+                <div class="property-syntax">pointer-events: none; | pointer-events: auto;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">clip-path</div>
+                <div class="property-description">Clips an element to a specific shape - circle, polygon, ellipse, etc.</div>
+                <div class="property-syntax">clip-path: circle(50%); | clip-path: polygon(0 0, 100% 0, 100% 75%, 0 75%);</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">will-change</div>
+                <div class="property-description">Hints to browser about what properties will change for optimization.</div>
+                <div class="property-syntax">will-change: transform; | will-change: opacity;</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">content</div>
+                <div class="property-description">Used with ::before and ::after pseudo-elements to insert content.</div>
+                <div class="property-syntax">content: ""; | content: "→"; | content: attr(data-text);</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">quotes</div>
+                <div class="property-description">Sets the quotation marks used for quotes.</div>
+                <div class="property-syntax">quotes: """ """ "'" "'";</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">table-layout</div>
+                <div class="property-description">Sets the algorithm used to lay out table cells - auto, fixed.</div>
+                <div class="property-syntax">table-layout: fixed; | table-layout: auto;</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>100 CSS Properties Reference Guide</strong></p>
+            <p>Complete guide with explanations and visual examples</p>
+            <p>Open this file in a browser to see all examples in action!</p>
+        </div>
+    </div>
+</body>
+</html>
+

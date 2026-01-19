@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML and CSS Reference Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #7186e2;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: #555;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .explanation {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        .explanation strong {
+            color: #1976d2;
+        }
+
+        .example {
+            background: #fff;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .example-label {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        /* Styling for examples */
+        .demo-heading { color: #667eea; }
+        .demo-text { color: #333; }
+        .demo-link { color: #2196f3; text-decoration: none; }
+        .demo-link:hover { text-decoration: underline; }
+        .demo-button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .demo-button:hover { background: #764ba2; }
+        .demo-highlight { background: yellow; }
+        .demo-code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .tag-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tag-list li {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 3px solid #667eea;
+            border-radius: 3px;
+        }
+
+        .tag-name {
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 HTML and CSS Reference Guide</h1>
+        <p class="subtitle">Complete guide to common HTML tags and CSS with visual examples</p>
+
+        <!-- Document Structure -->
+        <div class="section">
+            <h2>1. Document Structure Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;!DOCTYPE html&gt;</strong> - Declares the document type and HTML version (HTML5)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;html&gt;</strong> - Root element of an HTML page. Contains all other HTML elements.
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;head&gt;</strong> - Contains meta information about the document (title, styles, scripts, etc.). Not visible on the page.
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;meta&gt;</strong> - Provides metadata about the HTML document (charset, viewport, description, etc.)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;title&gt;</strong> - Sets the title of the document (shown in browser tab)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;body&gt;</strong> - Contains the visible content of the HTML document
+            </div>
+        </div>
+
+        <!-- Headings -->
+        <div class="section">
+            <h2>2. Heading Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;h1&gt; to &lt;h6&gt;</strong> - Define headings. h1 is the largest, h6 is the smallest.
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <h1 class="demo-heading">This is H1 - Main Heading</h1>
+                <h2 class="demo-heading">This is H2 - Sub Heading</h2>
+                <h3 class="demo-heading">This is H3</h3>
+                <h4 class="demo-heading">This is H4</h4>
+                <h5 class="demo-heading">This is H5</h5>
+                <h6 class="demo-heading">This is H6 - Smallest Heading</h6>
+            </div>
+        </div>
+
+        <!-- Text Formatting -->
+        <div class="section">
+            <h2>3. Text Formatting Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;p&gt;</strong> - Defines a paragraph
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;br&gt;</strong> - Inserts a line break (self-closing tag)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;strong&gt;</strong> - Makes text bold and indicates importance
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;em&gt;</strong> - Makes text italic and emphasizes it
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;mark&gt;</strong> - Highlights text with a background color
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;small&gt;</strong> - Makes text smaller
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;del&gt;</strong> - Shows deleted text (strikethrough)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;ins&gt;</strong> - Shows inserted text (underlined)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;sub&gt;</strong> - Subscript text (lower)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;sup&gt;</strong> - Superscript text (upper)
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <p class="demo-text">This is a paragraph with <strong>bold text</strong> and <em>italic text</em>.</p>
+                <p class="demo-text">This line has a <mark class="demo-highlight">highlighted</mark> word.</p>
+                <p class="demo-text">This is <small>small text</small> and this is <del>deleted text</del> and this is <ins>inserted text</ins>.</p>
+                <p class="demo-text">H<sub>2</sub>O (water) and E=mc<sup>2</sup> (Einstein's equation)</p>
+            </div>
+        </div>
+
+        <!-- Links -->
+        <div class="section">
+            <h2>4. Link Tag</h2>
+            
+            <div class="explanation">
+                <strong>&lt;a&gt;</strong> - Creates a hyperlink. Use <code>href</code> attribute for the URL.
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <a href="https://www.google.com" class="demo-link" target="_blank">Visit Google (opens in new tab)</a><br><br>
+                <a href="#top" class="demo-link">Link to top of page</a>
+            </div>
+        </div>
+
+        <!-- Lists -->
+        <div class="section">
+            <h2>5. List Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;ul&gt;</strong> - Unordered list (bullet points)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;ol&gt;</strong> - Ordered list (numbered)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;li&gt;</strong> - List item (used inside ul or ol)
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example - Unordered List:</div>
+                <ul>
+                    <li>First item</li>
+                    <li>Second item</li>
+                    <li>Third item</li>
+                </ul>
+                
+                <div class="example-label">Visual Example - Ordered List:</div>
+                <ol>
+                    <li>First numbered item</li>
+                    <li>Second numbered item</li>
+                    <li>Third numbered item</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Images -->
+        <div class="section">
+            <h2>6. Image Tag</h2>
+            
+            <div class="explanation">
+                <strong>&lt;img&gt;</strong> - Displays an image. Use <code>src</code> for image path and <code>alt</code> for alternative text.
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <p>Image tag: &lt;img src="image.jpg" alt="Description"&gt;</p>
+                <p><em>Note: Add an actual image file to see it displayed here</em></p>
+                  <img src="Screenshot 2026-01-05 at 12.39.56 AM.png" alt="Screenshot" width="400" height="300"><br>
+        
+            </div>
+        </div>
+
+        <!-- Tables -->
+        <div class="section">
+            <h2>7. Table Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;table&gt;</strong> - Creates a table
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;tr&gt;</strong> - Table row
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;th&gt;</strong> - Table header cell
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;td&gt;</strong> - Table data cell
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>City</th>
+                    </tr>
+                    <tr>
+                        <td>John</td>
+                        <td>25</td>
+                        <td>New York</td>
+                    </tr>
+                    <tr>
+                        <td>Jane</td>
+                        <td>30</td>
+                        <td>London</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="section">
+            <h2>8. Form Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;form&gt;</strong> - Creates a form for user input
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;input&gt;</strong> - Input field (text, email, password, etc.). Use <code>type</code> attribute.
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;label&gt;</strong> - Label for form elements
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;textarea&gt;</strong> - Multi-line text input
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;select&gt;</strong> - Dropdown list
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;option&gt;</strong> - Option in dropdown (used inside select)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;button&gt;</strong> - Clickable button
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <form>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                    
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email">
+                    
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password">
+                    
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Enter your message"></textarea>
+                    
+                    <label for="country">Country:</label>
+                    <select id="country" name="country">
+                        <option value="">Select a country</option>
+                        <option value="usa">USA</option>
+                        <option value="uk">UK</option>
+                        <option value="india">India</option>
+                    </select>
+                    
+                    <label>
+                        <input type="checkbox" name="agree"> I agree to the terms
+                    </label>
+                    
+                    <label>
+                        <input type="radio" name="gender" value="male"> Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female"> Female
+                    </label><br>
+                    <label>
+                        <input type="radio" name="gender" value="other"> Other
+                    </label><br><br>
+                    
+                    <button type="submit" class="demo-button">Submit</button>
+                    <button type="reset" class="demo-button">Reset</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Semantic Tags -->
+        <div class="section">
+            <h2>9. Semantic HTML5 Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;header&gt;</strong> - Header section of a page
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;nav&gt;</strong> - Navigation links
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;main&gt;</strong> - Main content of the document
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;section&gt;</strong> - Section of content
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;article&gt;</strong> - Independent, self-contained content
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;aside&gt;</strong> - Sidebar content
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;footer&gt;</strong> - Footer section
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <header style="background: #4e5881; color: rgb(121, 1, 1); padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                    &lt;header&gt; - This is a header section
+                </header>
+                <nav style="background: #f0f0f0; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    &lt;nav&gt; - Navigation links would go here
+                </nav>
+                <main style="background: #e8f5e9; padding: 15px; border-radius: 5px; margin-bottom: 10px;">
+                    &lt;main&gt; - Main content area
+                </main>
+                <footer style="background: #333; color: white; padding: 15px; border-radius: 5px;">
+                    &lt;footer&gt; - Footer section
+                </footer>
+            </div>
+        </div>
+
+        <!-- Other Common Tags -->
+        <div class="section">
+            <h2>10. Other Common Tags</h2>
+            
+            <div class="explanation">
+                <strong>&lt;div&gt;</strong> - Container/division element (block-level)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;span&gt;</strong> - Inline container element
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;hr&gt;</strong> - Horizontal rule (line separator)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;blockquote&gt;</strong> - Block quotation
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;code&gt;</strong> - Inline code
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;pre&gt;</strong> - Preformatted text (preserves spaces and line breaks)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;abbr&gt;</strong> - Abbreviation (shows full text on hover)
+            </div>
+            
+            <div class="explanation">
+                <strong>&lt;address&gt;</strong> - Contact information
+            </div>
+            
+            <div class="example">
+                <div class="example-label">Visual Example:</div>
+                <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                    This is a &lt;div&gt; container
+                </div>
+                <p>This is a <span style="color: red; font-weight: bold;">&lt;span&gt;</span> inline element.</p>
+                <hr>
+                <blockquote>
+                    "This is a blockquote - used for quotations or important text."
+                </blockquote>
+                <p>Use <code>&lt;code&gt;</code> tag for inline code.</p>
+                <pre><code>// This is preformatted code
+function example() {
+    console.log("Hello World");
+}</code></pre>
+                <p><abbr title="HyperText Markup Language">HTML</abbr> - Hover over this to see the full form.</p>
+                <address>
+                    Contact: example@email.com<br>
+                    123 Main Street, City
+                </address>
+            </div>
+        </div>
+
+        <!-- CSS Basics -->
+        <div class="section">
+            <h2>11. CSS Basics</h2>
+            
+            <h3>CSS can be added in 3 ways:</h3>
+            
+            <div class="explanation">
+                <strong>1. Inline CSS:</strong> Using <code>style</code> attribute directly in HTML tags
+                <pre><code>&lt;p style="color: red;"&gt;Red text&lt;/p&gt;</code></pre>
+            </div>
+            <p style="color: red;">Red text</p>
+            
+            <div class="explanation">
+                <strong>2. Internal CSS:</strong> Using <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code> section (like in this file)
+            </div>
+            
+            <div class="explanation">
+                <strong>3. External CSS:</strong> Linking to an external .css file using <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>
+            </div>
+            
+            <h3>Common CSS Properties:</h3>
+            <ul class="tag-list">
+                <li><span class="tag-name">color</span> - Text color (e.g., red, #ff0000, rgb(255,0,0))</li>
+                <li><span class="tag-name">background-color</span> - Background color</li>
+                <li><span class="tag-name">font-size</span> - Text size (e.g., 16px, 1.2em)</li>
+                <li><span class="tag-name">font-family</span> - Font type (e.g., Arial, sans-serif)</li>
+                <li><span class="tag-name">margin</span> - Space outside element</li>
+                <li><span class="tag-name">padding</span> - Space inside element</li>
+                <li><span class="tag-name">border</span> - Border around element</li>
+                <li><span class="tag-name">width</span> - Element width</li>
+                <li><span class="tag-name">height</span> - Element height</li>
+                <li><span class="tag-name">text-align</span> - Text alignment (left, center, right)</li>
+                <li><span class="tag-name">display</span> - Display type (block, inline, flex, grid)</li>
+            </ul>
+        </div>
+
+        <!-- HTML Attributes -->
+        <div class="section">
+            <h2>12. Common HTML Attributes</h2>
+            
+            <div class="explanation">
+                <strong>id</strong> - Unique identifier for an element (e.g., id="header")
+            </div>
+            
+            <div class="explanation">
+                <strong>class</strong> - Class name for styling multiple elements (e.g., class="button")
+            </div>
+            
+            <div class="explanation">
+                <strong>src</strong> - Source URL for images, scripts, etc. (e.g., src="image.jpg")
+            </div>
+            
+            <div class="explanation">
+                <strong>href</strong> - Hyperlink reference for links (e.g., href="page.html")
+            </div>
+            
+            <div class="explanation">
+                <strong>alt</strong> - Alternative text for images (e.g., alt="Photo description")
+            </div>
+            
+            <div class="explanation">
+                <strong>title</strong> - Tooltip text shown on hover (e.g., title="Click here")
+            </div>
+            
+            <div class="explanation">
+                <strong>type</strong> - Type of input element (e.g., type="text", type="email")
+            </div>
+            
+            <div class="explanation">
+                <strong>placeholder</strong> - Placeholder text in input fields (e.g., placeholder="Enter name")
+            </div>
+            
+            <div class="explanation">
+                <strong>required</strong> - Makes form field mandatory (e.g., required)
+            </div>
+            
+            <div class="explanation">
+                <strong>disabled</strong> - Disables an element (e.g., disabled)
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>HTML & CSS Reference Guide</strong></p>
+            <p>Open this file in a web browser to see all examples visually!</p>
+            <p>Practice by modifying the code and seeing the changes.</p>
+        </div>
+    </div>
+</body>
+</html>
+

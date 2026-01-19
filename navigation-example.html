@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navigation Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: #333;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        /* Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f4f4f4;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        /* Code Example Box */
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .code-example code {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <section id="home">
+            <h1>Navigation Example</h1>
+            <p>This page demonstrates a simple HTML navigation menu.</p>
+            
+            <h2>HTML Code for Navigation:</h2>
+            <div class="code-example">
+                <code>
+&lt;nav&gt;<br>
+&nbsp;&nbsp;&lt;ul&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&lt;/ul&gt;<br>
+&lt;/nav&gt;
+                </code>
+            </div>
+
+            <h2>Key Points:</h2>
+            <ul style="margin-left: 30px; color: #666;">
+                <li><strong>&lt;nav&gt;</strong> - Semantic HTML5 tag for navigation</li>
+                <li><strong>&lt;ul&gt;</strong> - Unordered list for menu items</li>
+                <li><strong>&lt;li&gt;</strong> - List item for each menu link</li>
+                <li><strong>&lt;a&gt;</strong> - Anchor tag for links (href attribute)</li>
+                <li>Use <code>#</code> for same-page links (like #home, #about)</li>
+                <li>Use full URLs for external pages (like https://example.com)</li>
+            </ul>
+        </section>
+
+        <section id="about">
+            <h2>About Section</h2>
+            <p>This section is linked from the navigation menu. Click "About" in the nav to scroll here.</p>
+            <p>The navigation uses anchor links (href="#about") to jump to different sections on the same page.</p>
+        </section>
+
+        <section id="services">
+            <h2>Services Section</h2>
+            <p>This is the Services section. Notice how clicking "Services" in the navigation smoothly scrolls to this section.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Section</h2>
+            <p>This is the Contact section. You can link to external pages too:</p>
+            <ul style="margin-left: 30px; color: #666;">
+                <li>External link: <code>&lt;a href="https://example.com"&gt;Example&lt;/a&gt;</code></li>
+                <li>Email link: <code>&lt;a href="mailto:email@example.com"&gt;Email&lt;/a&gt;</code></li>
+                <li>Phone link: <code>&lt;a href="tel:+1234567890"&gt;Call&lt;/a&gt;</code></li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
+

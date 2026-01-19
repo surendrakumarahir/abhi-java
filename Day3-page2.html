@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3-Page2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: left-align;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Navigation */
+        nav {
+            background: #654321;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav ul li {
+            margin: 0 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #393311;
+        }
+
+
+         /* Container */
+         .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        /* container Box */
+        .container-box {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .container-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+
+        .container-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .container-box p {
+            color: #666;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+       
+
+    
+        
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(113, 88, 88, 0.5), rgba(0,0,0,0.5)), url('display.png') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        /* Section Styling */
+        section {
+            background: rgb(104, 61, 61);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: #826853;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #8B4513;
+            padding-bottom: 10px;
+        }
+
+        section h3 {
+            color: #6f5145;
+            margin: 25px 0 15px 0;
+            font-size: 1.5em;
+        }
+
+
+
+        /* Footer */
+        footer {
+            background: #654321;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        
+        }
+
+    
+
+        footer a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Work History</h1>
+        <p>Daily track of work</p>
+        
+        <br><br>
+
+        
+
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#Home">Home</a></li>
+            
+        </ul>
+    </nav>
+
+
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h2>Display</h2>
+            <p><strong>Display of work history</strong></p>        
+        </section>
+
+
+
+
+        
+        <div class="container">
+            <!-- Container Box 1 -->
+            <div class="container-box">               
+                <h2>Day1</h2>           
+                <span class="category">Details of Day 1</span>
+            </div>   
+            
+            <div class="container-box">               
+                <h2>Day2</h2>           
+                <span class="category">Details of Day 2</span>
+            </div> 
+
+            <div class="container-box">               
+                <h2>Day3</h2>           
+                <span class="category">Details of Day 3</span>
+            </div> 
+
+         
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Product Showcase. All rights reserved.</p>
+        
+        <p>
+            <a href="#Home">Home</a> 
+            
+        </p>
+        <p>Follow us on social media for updates</p>
+    </footer>
+
+</body>
+</html>
+

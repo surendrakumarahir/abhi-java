@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStore - Online Book Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        nav {
+            background: #654321;
+            padding: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            display: block;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #8B4513;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Highlighted Products Section */
+        .highlight-section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .highlight-section h2 {
+            color: #8B4513;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #8B4513;
+            padding-bottom: 15px;
+        }
+
+        .highlight-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 3px solid #8B4513;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .highlight-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+        }
+
+        .highlight-card h3 {
+            color: #8B4513;
+            margin: 15px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .highlight-card p {
+            color: #666;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .highlight-card .price {
+            color: #8B4513;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .highlight-card .btn {
+            background: #8B4513;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .highlight-card .btn:hover {
+            background: #A0522D;
+        }
+
+        /* Other Products Section */
+        .products-section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .products-section h2 {
+            color: #8B4513;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #8B4513;
+            padding-bottom: 15px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            background: #e9ecef;
+        }
+
+        .product-card h4 {
+            color: #8B4513;
+            margin: 10px 0 8px 0;
+            font-size: 1.1em;
+        }
+
+        .product-card p {
+            color: #666;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .product-card .price {
+            color: #8B4513;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .product-card .btn-small {
+            background: #8B4513;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            margin-top: 8px;
+        }
+
+        .product-card .btn-small:hover {
+            background: #A0522D;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 20px 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section {
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            color: #FFD700;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .footer-section p {
+            margin: 10px 0;
+            color: #ccc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin: 10px 0;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FFD700;
+        }
+
+        .footer-section .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-section .social-links a {
+            background: #555;
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .footer-section .social-links a:hover {
+            background: #FFD700;
+            color: #333;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .contact-info span {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">📚 BookStore</div>
+            <div style="font-size: 1.1em;">Your Online Book Paradise</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#cart">Cart (0)</a></li>
+            <li><a href="#login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Highlighted Products Section -->
+        <section class="highlight-section" id="home">
+            <h2>🌟 Featured Books - Special Offers</h2>
+            <div class="highlight-products">
+                <div class="highlight-card">
+                    <img src="https://via.placeholder.com/280x300/8B4513/ffffff?text=Best+Seller" alt="Featured Book 1">
+                    <h3>The Great Novel</h3>
+                    <p><strong>Author:</strong> John Smith</p>
+                    <p><strong>Genre:</strong> Fiction</p>
+                    <p class="price">$19.99</p>
+                    <p style="color: #d32f2f; font-weight: bold;">🔥 Limited Time Offer</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+
+                <div class="highlight-card">
+                    <img src="https://via.placeholder.com/280x300/654321/ffffff?text=New+Release" alt="Featured Book 2">
+                    <h3>Adventure Quest</h3>
+                    <p><strong>Author:</strong> Jane Doe</p>
+                    <p><strong>Genre:</strong> Adventure</p>
+                    <p class="price">$24.99</p>
+                    <p style="color: #d32f2f; font-weight: bold;">⭐ New Release</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+
+                <div class="highlight-card">
+                    <img src="https://via.placeholder.com/280x300/A0522D/ffffff?text=Editor's+Choice" alt="Featured Book 3">
+                    <h3>Mystery Solved</h3>
+                    <p><strong>Author:</strong> Robert Johnson</p>
+                    <p><strong>Genre:</strong> Mystery</p>
+                    <p class="price">$22.99</p>
+                    <p style="color: #d32f2f; font-weight: bold;">🏆 Editor's Choice</p>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Products Section -->
+        <section class="products-section" id="books">
+            <h2>📖 Browse All Books</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/667eea/ffffff?text=Book+1" alt="Book 1">
+                    <h4>Science World</h4>
+                    <p><strong>Author:</strong> Dr. Sarah Lee</p>
+                    <p class="price">$29.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/764ba2/ffffff?text=Book+2" alt="Book 2">
+                    <h4>History Chronicles</h4>
+                    <p><strong>Author:</strong> Michael Brown</p>
+                    <p class="price">$27.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/2196f3/ffffff?text=Book+3" alt="Book 3">
+                    <h4>Poetry Collection</h4>
+                    <p><strong>Author:</strong> Emily White</p>
+                    <p class="price">$16.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/4caf50/ffffff?text=Book+4" alt="Book 4">
+                    <h4>Business Guide</h4>
+                    <p><strong>Author:</strong> David Miller</p>
+                    <p class="price">$34.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/ff9800/ffffff?text=Book+5" alt="Book 5">
+                    <h4>Art & Design</h4>
+                    <p><strong>Author:</strong> Lisa Anderson</p>
+                    <p class="price">$31.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/e91e63/ffffff?text=Book+6" alt="Book 6">
+                    <h4>Technology Today</h4>
+                    <p><strong>Author:</strong> Mark Wilson</p>
+                    <p class="price">$28.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/9c27b0/ffffff?text=Book+7" alt="Book 7">
+                    <h4>Philosophy 101</h4>
+                    <p><strong>Author:</strong> Dr. James Taylor</p>
+                    <p class="price">$26.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/00bcd4/ffffff?text=Book+8" alt="Book 8">
+                    <h4>Travel Stories</h4>
+                    <p><strong>Author:</strong> Anna Martinez</p>
+                    <p class="price">$23.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/f44336/ffffff?text=Book+9" alt="Book 9">
+                    <h4>Cooking Master</h4>
+                    <p><strong>Author:</strong> Chef Gordon</p>
+                    <p class="price">$32.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/795548/ffffff?text=Book+10" alt="Book 10">
+                    <h4>Health & Wellness</h4>
+                    <p><strong>Author:</strong> Dr. Maria Garcia</p>
+                    <p class="price">$25.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/607d8b/ffffff?text=Book+11" alt="Book 11">
+                    <h4>Nature Guide</h4>
+                    <p><strong>Author:</strong> Tom Green</p>
+                    <p class="price">$21.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/220x250/ff5722/ffffff?text=Book+12" alt="Book 12">
+                    <h4>Music Theory</h4>
+                    <p><strong>Author:</strong> Sarah Johnson</p>
+                    <p class="price">$30.99</p>
+                    <a href="#" class="btn-small">Add to Cart</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <!-- Contact Section -->
+            <div class="footer-section">
+                <h3>📞 Contact Us</h3>
+                <div class="contact-info">
+                    <span>📍</span>
+                    <p>123 Book Street, Reading City, RC 12345</p>
+                </div>
+                <div class="contact-info">
+                    <span>📧</span>
+                    <p>info@bookstore.com</p>
+                </div>
+                <div class="contact-info">
+                    <span>📱</span>
+                    <p>(555) 123-4567</p>
+                </div>
+                <div class="contact-info">
+                    <span>🕒</span>
+                    <p>Mon-Sat: 9 AM - 8 PM<br>Sunday: 11 AM - 6 PM</p>
+                </div>
+            </div>
+
+            <!-- Home/Quick Links Section -->
+            <div class="footer-section">
+                <h3>🏠 Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#books">All Books</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#cart">Shopping Cart</a></li>
+                    <li><a href="#login">My Account</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#returns">Returns & Refunds</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us Section -->
+            <div class="footer-section">
+                <h3>👥 Follow Us</h3>
+                <p>Stay connected with us on social media for the latest book releases, special offers, and reading recommendations!</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">t</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">▶</a>
+                    <a href="#" title="LinkedIn">in</a>
+                </div>
+                <p style="margin-top: 20px;">Subscribe to our newsletter for exclusive deals!</p>
+                <p style="color: #FFD700; margin-top: 10px;">📧 newsletter@bookstore.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 BookStore. All rights reserved. | Designed with ❤️ for book lovers</p>
+        </div>
+    </footer>
+</body>
+</html>
+

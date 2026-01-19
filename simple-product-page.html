@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .products-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Product Box */
+        .product-box {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .product-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #f0f0f0;
+        }
+
+        .product-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .product-box p {
+            color: #666;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .product-box .price {
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .product-box .category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Product Showcase</h1>
+        <p>Discover Our Amazing Products</p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="products-container">
+            <!-- Product Box 1 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/667eea/ffffff?text=Product+1" alt="Product 1">
+                <h3>Wireless Headphones</h3>
+                <p>High-quality wireless headphones with noise cancellation and long battery life.</p>
+                <p class="price">$99.99</p>
+                <span class="category">Electronics</span>
+            </div>
+
+            <!-- Product Box 2 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/764ba2/ffffff?text=Product+2" alt="Product 2">
+                <h3>Smart Watch</h3>
+                <p>Feature-rich smartwatch with fitness tracking, heart rate monitor, and notifications.</p>
+                <p class="price">$199.99</p>
+                <span class="category">Wearables</span>
+            </div>
+
+            <!-- Product Box 3 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/2196f3/ffffff?text=Product+3" alt="Product 3">
+                <h3>Laptop Stand</h3>
+                <p>Ergonomic aluminum laptop stand with adjustable height and ventilation.</p>
+                <p class="price">$49.99</p>
+                <span class="category">Accessories</span>
+            </div>
+
+            <!-- Product Box 4 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/4caf50/ffffff?text=Product+4" alt="Product 4">
+                <h3>Wireless Mouse</h3>
+                <p>Ergonomic wireless mouse with precision tracking and long battery life.</p>
+                <p class="price">$29.99</p>
+                <span class="category">Electronics</span>
+            </div>
+
+            <!-- Product Box 5 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/ff9800/ffffff?text=Product+5" alt="Product 5">
+                <h3>USB-C Hub</h3>
+                <p>Multi-port USB-C hub with HDMI, USB 3.0, and SD card reader support.</p>
+                <p class="price">$39.99</p>
+                <span class="category">Accessories</span>
+            </div>
+
+            <!-- Product Box 6 -->
+            <div class="product-box">
+                <img src="https://via.placeholder.com/300x200/e91e63/ffffff?text=Product+6" alt="Product 6">
+                <h3>Bluetooth Speaker</h3>
+                <p>Portable Bluetooth speaker with 360-degree sound and waterproof design.</p>
+                <p class="price">$79.99</p>
+                <span class="category">Audio</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Product Showcase. All rights reserved.</p>
+        <p>Contact us at <a href="mailto:info@productshowcase.com">info@productshowcase.com</a></p>
+        <p>Follow us on social media for updates</p>
+    </footer>
+</body>
+</html>
+

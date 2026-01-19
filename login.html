@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.error {
+            background-color: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+            display: block;
+        }
+
+        .message.success {
+            background-color: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+            display: block;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .signup-container {
+            display: none;
+        }
+
+        .signup-container.active {
+            display: block;
+        }
+
+        .login-container.active {
+            display: none;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .toggle-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-link a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .sample-credentials {
+            background: #f0f7ff;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .sample-credentials h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .sample-credentials p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .sample-credentials .credential-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border-left: 3px solid #667eea;
+        }
+
+        .sample-credentials .credential-item strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div class="login-container" id="loginContainer">
+        <h2>📚 Bookshop Login</h2>
+        
+        <!-- Sample Credentials -->
+        <div class="sample-credentials">
+            <h3>🔑 Sample Login Credentials:</h3>
+            <div class="credential-item">
+                <strong>Email:</strong> admin@bookshop.com | <strong>Password:</strong> admin123
+            </div>
+            <div class="credential-item">
+                <strong>Email:</strong> john@bookshop.com | <strong>Password:</strong> john123
+            </div>
+            <div class="credential-item">
+                <strong>Email:</strong> jane@bookshop.com | <strong>Password:</strong> jane123
+            </div>
+            <div class="credential-item">
+                <strong>Email:</strong> booklover@bookshop.com | <strong>Password:</strong> books123
+            </div>
+        </div>
+
+        <div id="loginMessage" class="message"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email or Username</label>
+                <input type="text" id="email" name="email" placeholder="Enter your email or username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn" id="loginBtn">Login</button>
+
+            <div class="forgot-password">
+                <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            </div>
+
+            <div class="signup-link">
+                Don't have an account? <a href="#" id="showSignupLink">Sign up</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="login-container signup-container" id="signupContainer">
+        <h2>Sign Up</h2>
+        <div id="signupMessage" class="message"></div>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" name="username" placeholder="Choose a username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" name="password" placeholder="Create a password" required minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="btn" id="signupBtn">Sign Up</button>
+
+            <div class="toggle-link">
+                Already have an account? <a href="#" id="showLoginLink">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000';
+        const LOGIN_API = `${API_BASE_URL}/api/login`;
+        const SIGNUP_API = `${API_BASE_URL}/api/signup`;
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginContainer = document.getElementById('loginContainer');
+        const signupContainer = document.getElementById('signupContainer');
+        const loginMessage = document.getElementById('loginMessage');
+        const signupMessage = document.getElementById('signupMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const showSignupLink = document.getElementById('showSignupLink');
+        const showLoginLink = document.getElementById('showLoginLink');
+
+        // Utility function to show messages
+        function showMessage(element, message, type) {
+            element.textContent = message;
+            element.className = `message ${type}`;
+            setTimeout(() => {
+                element.className = 'message';
+            }, 5000);
+        }
+
+        // Utility function to set loading state
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.disabled = true;
+                button.innerHTML = '<span class="loading"></span>Processing...';
+            } else {
+                button.disabled = false;
+                if (button.id === 'loginBtn') {
+                    button.textContent = 'Login';
+                } else {
+                    button.textContent = 'Sign Up';
+                }
+            }
+        }
+
+        // Login API Call
+        async function loginUser(email, password) {
+            try {
+                const response = await fetch(LOGIN_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Store token if provided
+                    if (data.token) {
+                        localStorage.setItem('authToken', data.token);
+                    }
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    return { success: true, data: data };
+                } else {
+                    return { success: false, error: data.message || 'Login failed' };
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                return { success: false, error: 'Network error. Please make sure the API server is running on http://localhost:3000' };
+            }
+        }
+
+        // Signup API Call
+        async function signupUser(userData) {
+            try {
+                const response = await fetch(SIGNUP_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Store token if provided
+                    if (data.token) {
+                        localStorage.setItem('authToken', data.token);
+                    }
+                    if (data.user) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    return { success: true, data: data };
+                } else {
+                    return { success: false, error: data.message || 'Signup failed' };
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                return { success: false, error: 'Network error. Please make sure the API server is running on http://localhost:3000' };
+            }
+        }
+
+        // Login Form Handler
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Basic validation
+            if (!email || !password) {
+                showMessage(loginMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            setLoading(loginBtn, true);
+            showMessage(loginMessage, '', '');
+
+            const result = await loginUser(email, password);
+
+            setLoading(loginBtn, false);
+
+            if (result.success) {
+                showMessage(loginMessage, 'Login successful! Redirecting...', 'success');
+                // Redirect to dashboard or home page after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html?from=login';
+                }, 1500);
+            } else {
+                showMessage(loginMessage, result.error, 'error');
+            }
+        });
+
+        // Signup Form Handler
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Basic validation
+            if (!name || !email || !username || !password || !confirmPassword) {
+                showMessage(signupMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage(signupMessage, 'Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                showMessage(signupMessage, 'Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            // Password confirmation
+            if (password !== confirmPassword) {
+                showMessage(signupMessage, 'Passwords do not match', 'error');
+                return;
+            }
+
+            setLoading(signupBtn, true);
+            showMessage(signupMessage, '', '');
+
+            const userData = {
+                name: name,
+                email: email,
+                username: username,
+                password: password
+            };
+
+            const result = await signupUser(userData);
+
+            setLoading(signupBtn, false);
+
+            if (result.success) {
+                showMessage(signupMessage, 'Signup successful! Redirecting...', 'success');
+                // Redirect to dashboard or home page after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html?from=signup';
+                }, 1500);
+            } else {
+                showMessage(signupMessage, result.error, 'error');
+            }
+        });
+
+        // Toggle between Login and Signup forms
+        showSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginContainer.classList.add('active');
+            signupContainer.classList.add('active');
+            loginMessage.className = 'message';
+            signupMessage.className = 'message';
+        });
+
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginContainer.classList.remove('active');
+            signupContainer.classList.remove('active');
+            loginMessage.className = 'message';
+            signupMessage.className = 'message';
+        });
+
+        // Forgot Password Handler (placeholder)
+        document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Forgot password functionality - Implement password reset API here');
+            // You can implement forgot password API call here
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Properties Demo - Visual Examples</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Typography Properties */
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin: 40px 0 20px 0;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            color: #666;
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        /* Layout Properties */
+        .section {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .demo-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* Width and Height Examples */
+        .width-demo {
+            width: 300px;
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .height-demo {
+            height: 100px;
+            background: #764ba2;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .max-width-demo {
+            max-width: 400px;
+            background: #2196f3;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Margin and Padding Examples */
+        .margin-demo {
+            margin: 30px;
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .padding-demo {
+            padding: 40px;
+            background: #ff9800;
+            color: white;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Border Examples */
+        .border-solid {
+            border: 3px solid #667eea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f0f0f0;
+        }
+
+        .border-dashed {
+            border: 3px dashed #764ba2;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f0f0f0;
+        }
+
+        .border-dotted {
+            border: 3px dotted #2196f3;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f0f0f0;
+        }
+
+        .rounded-corners {
+            border-radius: 20px;
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #764ba2;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        /* Box Shadow Examples */
+        .shadow-small {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .shadow-medium {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .shadow-large {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Text Properties Examples */
+        .text-bold {
+            font-weight: bold;
+        }
+
+        .text-italic {
+            font-style: italic;
+        }
+
+        .text-underline {
+            text-decoration: underline;
+        }
+
+        .text-uppercase {
+            text-transform: uppercase;
+        }
+
+        .text-lowercase {
+            text-transform: lowercase;
+        }
+
+        .text-capitalize {
+            text-transform: capitalize;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-shadow-demo {
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .letter-spacing-wide {
+            letter-spacing: 5px;
+            font-size: 1.2em;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        /* Background Examples */
+        .bg-color {
+            background-color: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .bg-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .bg-image {
+            background-image: linear-gradient(rgba(102,126,234,0.7), rgba(118,75,162,0.7)), url('https://via.placeholder.com/600x200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Opacity Example */
+        .opacity-demo {
+            opacity: 0.7;
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Display Examples */
+        .display-block {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .display-inline {
+            display: inline;
+            background: #764ba2;
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .display-inline-block {
+            display: inline-block;
+            background: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        /* Flexbox Examples */
+        .flex-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .flex-item {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        /* Position Examples */
+        .position-relative {
+            position: relative;
+            top: 20px;
+            left: 30px;
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        /* Transform Examples */
+        .transform-rotate {
+            transform: rotate(15deg);
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .transform-scale {
+            transform: scale(1.2);
+            background: #764ba2;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .transform-skew {
+            transform: skew(10deg);
+            background: #2196f3;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        /* Transition Example */
+        .transition-demo {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .transition-demo:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Overflow Examples */
+        .overflow-hidden {
+            overflow: hidden;
+            width: 200px;
+            height: 60px;
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .overflow-scroll {
+            overflow: scroll;
+            width: 200px;
+            height: 100px;
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Float Example */
+        .float-left {
+            float: left;
+            width: 150px;
+            height: 100px;
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-right: 15px;
+            text-align: center;
+        }
+
+        .clear-float {
+            clear: both;
+        }
+
+        /* Z-index Example */
+        .z-index-container {
+            position: relative;
+            height: 150px;
+            margin: 20px 0;
+        }
+
+        .z-index-1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            width: 150px;
+        }
+
+        .z-index-2 {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 2;
+            background: #764ba2;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            width: 150px;
+        }
+
+        .z-index-3 {
+            position: absolute;
+            top: 60px;
+            left: 60px;
+            z-index: 3;
+            background: #2196f3;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            width: 150px;
+        }
+
+        /* Cursor Examples */
+        .cursor-pointer {
+            cursor: pointer;
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .cursor-wait {
+            cursor: wait;
+            background: #764ba2;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .cursor-help {
+            cursor: help;
+            background: #2196f3;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        /* Filter Examples */
+        .filter-blur {
+            filter: blur(2px);
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .filter-brightness {
+            filter: brightness(1.5);
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .filter-grayscale {
+            filter: grayscale(100%);
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        /* List Style Examples */
+        .list-none {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-disc {
+            list-style: disc;
+            margin-left: 30px;
+        }
+
+        .list-square {
+            list-style: square;
+            margin-left: 30px;
+        }
+
+        .list-decimal {
+            list-style: decimal;
+            margin-left: 30px;
+        }
+
+        /* Object Fit Example */
+        .object-fit-container {
+            width: 300px;
+            height: 200px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .object-fit-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Grid Example */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 15px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        /* Line Height Example */
+        .line-height-normal {
+            line-height: 1.5;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .line-height-wide {
+            line-height: 2.5;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Word Spacing Example */
+        .word-spacing-wide {
+            word-spacing: 10px;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* Text Indent Example */
+        .text-indent-demo {
+            text-indent: 30px;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* White Space Example */
+        .white-space-pre {
+            white-space: pre;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        /* Visibility Example */
+        .visibility-hidden {
+            visibility: hidden;
+        }
+
+        /* Outline Example */
+        .outline-demo {
+            outline: 3px solid #ff0000;
+            outline-offset: 5px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        /* User Select Example */
+        .user-select-none {
+            user-select: none;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            cursor: default;
+        }
+
+        /* Resize Example */
+        .resize-demo {
+            resize: both;
+            width: 200px;
+            height: 100px;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+            overflow: auto;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Properties Visual Demo</h1>
+        <p style="text-align: center; color: #666; font-size: 1.1em; margin-bottom: 40px;">All common CSS properties demonstrated with visual examples</p>
+
+        <!-- Layout Properties -->
+        <div class="section">
+            <h2>Layout Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Width (300px)</div>
+                <div class="width-demo">This box has width: 300px</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Height (100px)</div>
+                <div class="height-demo">This box has height: 100px</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Max-width (400px)</div>
+                <div class="max-width-demo">This box has max-width: 400px - it won't exceed this width</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Overflow: Hidden</div>
+                <div class="overflow-hidden">This text is too long and will be hidden because overflow is set to hidden. You can't see the rest of this text.</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Overflow: Scroll</div>
+                <div class="overflow-scroll">This box has overflow: scroll. You can scroll to see more content. This is a longer text that demonstrates scrolling behavior in a container with limited height.</div>
+            </div>
+        </div>
+
+        <!-- Spacing Properties -->
+        <div class="section">
+            <h2>Spacing Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Margin (30px all sides)</div>
+                <div class="margin-demo">This box has margin: 30px on all sides</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Padding (40px all sides)</div>
+                <div class="padding-demo">This box has padding: 40px on all sides</div>
+            </div>
+        </div>
+
+        <!-- Border Properties -->
+        <div class="section">
+            <h2>Border Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Border: Solid</div>
+                <div class="border-solid">Border: 3px solid</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Border: Dashed</div>
+                <div class="border-dashed">Border: 3px dashed</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Border: Dotted</div>
+                <div class="border-dotted">Border: 3px dotted</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Border-radius (20px)</div>
+                <div class="rounded-corners">Rounded corners with border-radius: 20px</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Border-radius: 50% (Circle)</div>
+                <div class="circle">Circle</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Outline</div>
+                <div class="outline-demo">This element has an outline (outside the border)</div>
+            </div>
+        </div>
+
+        <!-- Box Shadow -->
+        <div class="section">
+            <h2>Box Shadow</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Small Shadow</div>
+                <div class="shadow-small">Box with small shadow</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Medium Shadow</div>
+                <div class="shadow-medium">Box with medium shadow</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Large Shadow</div>
+                <div class="shadow-large">Box with large shadow</div>
+            </div>
+        </div>
+
+        <!-- Typography Properties -->
+        <div class="section">
+            <h2>Typography Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Font Weight</div>
+                <p>Normal text and <span class="text-bold">bold text</span></p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Font Style</div>
+                <p>Normal text and <span class="text-italic">italic text</span></p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Text Decoration</div>
+                <p>Normal text and <span class="text-underline">underlined text</span></p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Text Transform</div>
+                <p><span class="text-uppercase">uppercase text</span> | 
+                   <span class="text-lowercase">LOWERCASE TEXT</span> | 
+                   <span class="text-capitalize">capitalize each word</span></p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Text Align</div>
+                <p class="text-center">Centered text</p>
+                <p class="text-right">Right aligned text</p>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Text Shadow</div>
+                <div class="text-shadow-demo">Text with Shadow</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Letter Spacing (5px)</div>
+                <div class="letter-spacing-wide">Wide Letter Spacing</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Line Height</div>
+                <div class="line-height-normal">Normal line height (1.5). This text has normal spacing between lines for comfortable reading.</div>
+                <div class="line-height-wide">Wide line height (2.5). This text has increased spacing between lines for better readability.</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Word Spacing (10px)</div>
+                <div class="word-spacing-wide">Words with extra spacing between them</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Text Indent (30px)</div>
+                <div class="text-indent-demo">This paragraph has an indented first line. The rest of the text continues normally without indentation.</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">White Space: Pre</div>
+                <div class="white-space-pre">This text preserves
+    spaces    and
+        line breaks
+    exactly as written</div>
+            </div>
+        </div>
+
+        <!-- Color & Background Properties -->
+        <div class="section">
+            <h2>Color & Background Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Background Color</div>
+                <div class="bg-color">Background color: #667eea</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Background Gradient</div>
+                <div class="bg-gradient">Gradient Background</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Background Image</div>
+                <div class="bg-image">Background with Image Overlay</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Opacity (0.7)</div>
+                <div class="opacity-demo">Semi-transparent element with opacity: 0.7</div>
+            </div>
+        </div>
+
+        <!-- Display Properties -->
+        <div class="section">
+            <h2>Display Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Display: Block</div>
+                <div class="display-block">Block 1</div>
+                <div class="display-block">Block 2</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Display: Inline</div>
+                <span class="display-inline">Inline 1</span>
+                <span class="display-inline">Inline 2</span>
+                <span class="display-inline">Inline 3</span>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Display: Inline-block</div>
+                <div class="display-inline-block">Inline-block 1</div>
+                <div class="display-inline-block">Inline-block 2</div>
+                <div class="display-inline-block">Inline-block 3</div>
+            </div>
+        </div>
+
+        <!-- Flexbox Properties -->
+        <div class="section">
+            <h2>Flexbox Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Flex: Justify-content: space-between</div>
+                <div class="flex-container">
+                    <div class="flex-item">Item 1</div>
+                    <div class="flex-item">Item 2</div>
+                    <div class="flex-item">Item 3</div>
+                </div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Flex: Justify-content: center</div>
+                <div class="flex-center">
+                    <div class="flex-item">Centered Item</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Properties -->
+        <div class="section">
+            <h2>Grid Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">CSS Grid (3 columns)</div>
+                <div class="grid-container">
+                    <div class="grid-item">Grid 1</div>
+                    <div class="grid-item">Grid 2</div>
+                    <div class="grid-item">Grid 3</div>
+                    <div class="grid-item">Grid 4</div>
+                    <div class="grid-item">Grid 5</div>
+                    <div class="grid-item">Grid 6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Position Properties -->
+        <div class="section">
+            <h2>Position Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Position: Relative (top: 20px, left: 30px)</div>
+                <div class="position-relative">Positioned element</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Z-index (Stacking order)</div>
+                <div class="z-index-container">
+                    <div class="z-index-1">Z-index: 1</div>
+                    <div class="z-index-2">Z-index: 2</div>
+                    <div class="z-index-3">Z-index: 3 (on top)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Float Properties -->
+        <div class="section">
+            <h2>Float Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Float: Left</div>
+                <div class="float-left">Float Left</div>
+                <p>This text wraps around the floated element. The floated box is positioned to the left, and text flows around it naturally. This demonstrates how float works in CSS layout.</p>
+                <div class="clear-float"></div>
+            </div>
+        </div>
+
+        <!-- Transform Properties -->
+        <div class="section">
+            <h2>Transform Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Transform: Rotate (15deg)</div>
+                <div class="transform-rotate">Rotated</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Transform: Scale (1.2)</div>
+                <div class="transform-scale">Scaled</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Transform: Skew (10deg)</div>
+                <div class="transform-skew">Skewed</div>
+            </div>
+        </div>
+
+        <!-- Transition Properties -->
+        <div class="section">
+            <h2>Transition Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Transition (Hover to see effect)</div>
+                <div class="transition-demo">Hover Me</div>
+                <p style="margin-top: 15px;">This button has transition effects. Hover over it to see smooth color change, scale, and shadow effects.</p>
+            </div>
+        </div>
+
+        <!-- Cursor Properties -->
+        <div class="section">
+            <h2>Cursor Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Cursor Types (Hover to see)</div>
+                <div class="cursor-pointer">Pointer Cursor</div>
+                <div class="cursor-wait">Wait Cursor</div>
+                <div class="cursor-help">Help Cursor</div>
+            </div>
+        </div>
+
+        <!-- Filter Properties -->
+        <div class="section">
+            <h2>Filter Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Filter: Blur (2px)</div>
+                <div class="filter-blur">Blurred</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Filter: Brightness (1.5)</div>
+                <div class="filter-brightness">Brightened</div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">Filter: Grayscale (100%)</div>
+                <div class="filter-grayscale">Grayscale</div>
+            </div>
+        </div>
+
+        <!-- List Style Properties -->
+        <div class="section">
+            <h2>List Style Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">List Style: None</div>
+                <ul class="list-none">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ul>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">List Style: Disc</div>
+                <ul class="list-disc">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ul>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">List Style: Square</div>
+                <ul class="list-square">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ul>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-label">List Style: Decimal</div>
+                <ol class="list-decimal">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Object Fit Properties -->
+        <div class="section">
+            <h2>Object Fit Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Object-fit: Cover</div>
+                <div class="object-fit-container">
+                    <div class="object-fit-cover"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Select Properties -->
+        <div class="section">
+            <h2>User Select Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">User-select: None (Try to select this text)</div>
+                <div class="user-select-none">This text cannot be selected (user-select: none)</div>
+            </div>
+        </div>
+
+        <!-- Resize Properties -->
+        <div class="section">
+            <h2>Resize Properties</h2>
+            
+            <div class="demo-box">
+                <div class="demo-label">Resize: Both (Drag corner to resize)</div>
+                <div class="resize-demo">This box can be resized by dragging the bottom-right corner</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="color: white; margin-bottom: 15px;">CSS Properties Visual Demo</h3>
+            <p>All common CSS properties demonstrated with live examples</p>
+            <p style="margin-top: 10px;">Hover over elements and interact with them to see effects!</p>
+        </div>
+    </div>
+</body>
+</html>
+
